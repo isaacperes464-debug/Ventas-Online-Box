@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas Online Box - ¡Compra y Vende Todo!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #ff0080, #00ff80, #8000ff, #ff8000);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            color: white;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        header {
+            text-align: center;
+            padding: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 2s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-size: 3em;
+            text-shadow: 2px 2px 4px #000;
+        }
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: zoomIn 1s ease-out;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+        .welcome-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: black;
+            max-width: 500px;
+        }
+        .register-form {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            color: black;
+            animation: slideIn 1s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        input, button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        button {
+            background: linear-gradient(45deg, #ff0080, #00ff80);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        button:hover {
+            transform: scale(1.1);
+            animation: colorChange 0.5s infinite;
+        }
+        @keyframes colorChange {
+            0% { background: linear-gradient(45deg, #ff0080, #00ff80); }
+            50% { background: linear-gradient(45deg, #8000ff, #ff8000); }
+            100% { background: linear-gradient(45deg, #ff0080, #00ff80); }
+        }
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+        .product {
+            background: rgba(255, 255, 255, 0.8);
+            margin: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            color: black;
+            animation: bounceIn 1s ease-out;
+            transition: box-shadow 0.3s;
+        }
+        .product:hover {
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.8);
+            animation: rotate 0.5s;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(5deg); }
+        }
+        .security-badge {
+            color: green;
+            font-weight: bold;
+        }
+        #map {
+            height: 300px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .tutorial {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            color: black;
+        }
+        .coupon {
+            background: yellow;
+            color: black;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .sell-link {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px;
+            background: #ff8000;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div id="welcomeModal" class="welcome-modal">
+        <div class="welcome-content">
+            <h2>¡Bienvenido a Ventas Online Box!</h2>
+            <p>La plataforma más colorida y emocionante para comprar y vender objetos reales como teléfonos, computadoras, bicicletas y más. ¡Gana dinero real con nuestro sistema 50/50!</p>
+            <p>Descubre miles de productos verificados, pagos seguros y ubicaciones en tiempo real. ¡Empieza ahora y obtén un cupón de 40% de descuento!</p>
+            <button onclick="closeWelcome()">¡Empezar!</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>¡Bienvenido a Ventas Online Box!</h1>
+        <p>Compra y vende teléfonos, computadoras, bicicletas, relojes, ropa, zapatos, electrodomésticos y más. ¡Dinero real, ganancias 50/50! Con miles de productos reales y verificados, tu experiencia de compra nunca ha sido tan divertida y segura.</p>
+        <a href="#sellSection" class="sell-link">¡Quiero Vender Mis Objetos!</a>
+    </header>
+
+    <section class="tutorial">
+        <h2>¿Cómo Usar Ventas Online Box?</h2>
+        <p>¡Es súper fácil! Sigue estos pasos para empezar a comprar, vender y ganar dinero real:</p>
+        <ol>
+            <li><strong>Regístrate:</strong> Proporciona tu correo, ubicación, DUI y tarjeta para verificación segura. ¡Es gratis y rápido!</li>
+            <li><strong>Explora Productos:</strong> Navega por categorías con miles de items reales (teléfonos como iPhone 14, computadoras como Dell XPS, etc.). Cada producto muestra su procedencia y seguridad en tiempo real.</li>
+            <li><strong>Compra con Descuento:</strong> Como nuevo usuario, aplica tu cupón de 40% off en la primera compra. Paga online de forma segura con nuestro sistema integrado.</li>
+            <li><strong>Vende Tus Objetos:</strong> Haz clic en "Quiero Vender" para publicar. Sube fotos, precio y ubicación. Cuando vendas, tú ganas 50% y nosotros 50%. ¡Dinero real directo a tu cuenta!</li>
+            <li><strong>Verifica Seguridad:</strong> Mira indicadores de procedencia (e.g., "De El Salvador, verificado por DUI") y ubicación en tiempo real para evitar fraudes.</li>
+        </ol>
+        <p>¡Con animaciones divertidas y colores vibrantes, cada compra es una aventura! Si tienes dudas, contacta nuestro soporte 24/7.</p>
+    </section>
+
+    <section class="register-form">
+        <h2>Regístrate Ahora</h2>
+        <form id="registerForm">
+            <input type="email" placeholder="Correo electrónico" required>
+            <input type="text" placeholder="Ubicación (se detecta automáticamente)" id="location" readonly>
+            <input type="text" placeholder="Número de DUI" required>
+            <input type="text" placeholder="Número de tarjeta (para verificación)" required>
+            <button type="submit">¡Regístrate y Empieza a Vender!</button>
+        </form>
+        <div id="couponDisplay" class="coupon" style="display: none;">
+            ¡Felicidades! Tu cupón de 40% de descuento: <strong>BOX40NEW</strong>. Aplícalo en tu primera compra.
+        </div>
+    </section>
+
+    <section class="product-list" id="productList">
+        <!-- Productos generados dinámicamente por JS -->
+    </section>
+
+    <section id="sellSection" style="display: none;">
+        <h2>¡Publica Tus Objetos para Vender!</h2>
+        <p>Sube fotos, descripción, precio y ubicación. ¡Es gratis publicar, y ganas 50% en cada venta!</p>
+        <form>
+            <input type="text" placeholder="Nombre del producto (e.g., iPhone 14)">
+            <input type="number" placeholder="Precio (e.g., 300)">
+            <textarea placeholder="Descripción"></textarea>
+            <button type="submit">Publicar Producto</button>
+        </form>
+        <p>Una vez publicado, aparecerá en la lista con verificación de seguridad. ¡Dinero real cuando vendas!</p>
+    </section>
+
+    <section>
+        <h2>Ubicación en Tiempo Real de Productos</h2>
+        <div id="map">Mapa simulado: [Aquí se mostraría un mapa real con geolocalización]</div>
+        <p>Usa tu ubicación para ver productos cercanos. ¡Seguro y en tiempo real! Todos los productos tienen procedencia verificada, como "Producto de San Salvador, 100% confiable".</p>
+    </section>
+
+    <script>
+        // Modal de bienvenida
+        function closeWelcome() {
+            document.getElementById('welcomeModal').style.display = 'none';
+        }
+
+        // Animación de entrada a la página
+        window.onload = function() {
+            document.body.style.opacity = '1';
+        };
+
+        // Detección de ubicación en tiempo real
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                document.getElementById('location').value = `Lat: ${lat}, Lon: ${lon}`;
+                document.getElementById('map').innerHTML = `<p>Ubicación detectada: ${lat}, ${lon}. Mapa interactivo aquí. Productos cercanos: Verifica seguridad en tiempo real.</p>`;
+            });
+        } else {
+            document.getElementById('location').value = 'Ubicación no disponible';
+        }
+
+        // Simulación de registro con cupón
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('couponDisplay').style.display = 'block';
+            alert('¡Registro exitoso! Ahora puedes publicar productos y ganar 50/50. ¡Aplica tu cupón de 40%!');
+        });
+
+        // Generar productos dinámicamente (simulando miles, pero mostrando 100+ ejemplos)
+        const categories = {
+            telefonos: ['iPhone 14', 'Samsung Galaxy S23', 'Google Pixel 7', 'OnePlus 11', 'Xiaomi 13', 'Huawei P50', 'Sony Xperia 5', 'Nokia 3310', 'Motorola Edge 30', 'Asus Zenfone 9'],
+            computadoras: ['Dell XPS 13', 'MacBook Air M2', 'HP Spectre x360', 'Lenovo ThinkPad X1', 'Asus ROG Strix', 'Acer Predator', 'Microsoft Surface Pro', 'Razer Blade 15', 'Samsung Galaxy Book', 'Apple MacBook Pro'],
+            bicicletas: ['Trek Madone', 'Giant TCR', 'Specialized Roubaix', 'Cannondale Synapse', 'Bianchi Oltre', 'Pinarello Dogma', 'Santa Cruz V10', 'Scott Addict', 'Cervelo R5', 'Orbea Orca'],
+            relojes: ['Rolex Submariner', 'Omega Speedmaster', 'Tag Heuer Carrera', 'Seiko Presage', 'Casio G-Shock', 'Fossil Townsman', 'Timex Weekender', 'Swatch Sistem51', 'Citizen Eco-Drive', 'Tissot Le Locle'],
+            ropa: ['Nike Air Max', 'Adidas Ultraboost', 'Levi\'s Jeans', 'H&M Blouse', 'Zara Dress', 'Uniqlo Sweater', 'Gucci Jacket', 'Puma Sneakers', 'Supreme Hoodie', 'Chanel Handbag'],
+            zapatos: ['Nike Air Force 1', 'Adidas Stan Smith', 'Converse Chuck Taylor', 'Vans Old Skool', 'New Balance 574', 'Puma Suede', 'Reebok Classic', 'Jordan 1', 'Timberland Boots', 'Dr. Martens'],
+            electrodomesticos: ['Samsung Refrigerator', 'LG Washing Machine', 'KitchenAid Blender', 'Dyson Vacuum', 'Sony TV 55"', 'Whirlpool Microwave', 'Breville Toaster', 'Instant Pot Pressure Cooker', 'Ninja Air Fryer', 'Cuisinart Coffee Maker']
+        };
+
+        const productList = document.getElementById('productList');
+        let productCount = 0;
+        for (const [category, items] of Object.entries(categories)) {
+            for (let i = 0; i < 10; i++) {  // Genera 10 por categoría; escala a 800 en backend real
+                items.forEach(item => {
+                    const productDiv = document.createElement('div');
+                    productDiv.className = 'product';
+                    productDiv.innerHTML = `
+                        <h3>${item} (${category})</h3>
+                        <p>Precio: $${Math.floor(Math.random() * 500) + 50}</p>
+                        <p class="security-badge">Seguro: Verificado por DUI y ubicación. Procedencia: El Salvador, 100% real.</p>
+                        <p>Reseña: Producto en excelente estado, usado por menos de 1 año. ¡Compra con confianza!</p>
+                        <button>Comprar (50% para ti, 50% para Box) - Aplica cupón 40%!</button>
+                    `;
+                    productList.appendChild(productDiv);
+                    productCount++;
+                });
+            }
+        }
+        console.log(`Generados ${productCount} productos simulados. En real, serían miles.`);
+
+        // Animación en botones de productos
+        const buttons = document.querySelectorAll('.product button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.animation = 'bounceIn 0.5s';
+                setTimeout(() => this.style.animation = '', 500);
+                alert('Pago procesado: 50% para vendedor, 50% para Box. ¡Dinero real! Cupón aplicado si eres nuevo.');
+            });
+        });
+    </script>
+</body>
+</html>
